@@ -1,0 +1,293 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.geochemistrytools.org/MassSpectrometerDefinition.schema.json",
+    "title": "Mass Spectrometer Definition",
+    "description": "Manufacturer-level instrument definition shared by all physical instrument instances.",
+    "type": "object",
+    "required": [
+        "schema",
+        "schema_version",
+        "id",
+        "identity",
+        "instrument_class"
+    ],
+    "properties": {
+        "schema": {
+            "const": "MassSpectrometerDefinition"
+        },
+        "schema_version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "introduced_year": {
+            "type": [
+                "integer",
+                "null"
+            ]
+        },
+        "identity": {
+            "type": "object",
+            "required": [
+                "manufacturer",
+                "model"
+            ],
+            "properties": {
+                "manufacturer": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "model": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "vendor_model_code": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "variants": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "uniqueItems": true
+                }
+            },
+            "additionalProperties": true
+        },
+        "instrument_class": {
+            "type": "string",
+            "enum": [
+                "ICP-MS",
+                "ICP-MS/MS",
+                "MC-ICP-MS",
+                "TIMS",
+                "SIMS",
+                "Q-ICP-MS",
+                "SF-ICP-MS",
+                "IRMS",
+                "Noble Gas MS",
+                "Other"
+            ]
+        },
+        "ion_source": {
+            "type": "object",
+            "required": [
+                "type"
+            ],
+            "properties": {
+                "type": {
+                    "type": "string"
+                }
+            },
+            "additionalProperties": true
+        },
+        "mass_analysis": {
+            "type": "object",
+            "required": [
+                "configuration",
+                "components"
+            ],
+            "properties": {
+                "configuration": {
+                    "type": "string"
+                },
+                "components": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/component"
+                    },
+                    "minItems": 1
+                }
+            },
+            "additionalProperties": true
+        },
+        "cell_gas_inlets": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/gas_inlet"
+            }
+        },
+        "detector": {
+            "type": "object",
+            "required": [
+                "type"
+            ],
+            "properties": {
+                "type": {
+                    "type": "string"
+                }
+            },
+            "additionalProperties": true
+        },
+        "references": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/reference"
+            }
+        },
+        "vendor_extensions": {
+            "type": "object"
+        }
+    },
+    "$defs": {
+        "component": {
+            "type": "object",
+            "required": [
+                "type"
+            ],
+            "properties": {
+                "type": {
+                    "type": "string"
+                },
+                "role": {
+                    "type": "string"
+                },
+                "vendor_name": {
+                    "type": "string"
+                },
+                "xml_name": {
+                    "type": "string"
+                },
+                "gases_supported": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "uniqueItems": true
+                }
+            },
+            "additionalProperties": true
+        },
+        "gas_inlet": {
+            "type": "object",
+            "required": [
+                "name",
+                "gases_supported"
+            ],
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "gases_supported": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "uniqueItems": true
+                },
+                "calibration_gas": {
+                    "$ref": "#/$defs/gas_mixture"
+                },
+                "notes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            },
+            "additionalProperties": true
+        },
+        "gas_mixture": {
+            "type": "object",
+            "properties": {
+                "composition": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/gas_component"
+                    }
+                },
+                "full_scale": {
+                    "$ref": "#/$defs/quantity"
+                }
+            },
+            "additionalProperties": true
+        },
+        "gas_component": {
+            "type": "object",
+            "required": [
+                "gas",
+                "fraction"
+            ],
+            "properties": {
+                "gas": {
+                    "type": "string"
+                },
+                "fraction": {
+                    "$ref": "#/$defs/quantity"
+                }
+            },
+            "additionalProperties": false
+        },
+        "quantity": {
+            "type": "object",
+            "required": [
+                "value",
+                "unit"
+            ],
+            "properties": {
+                "value": {
+                    "type": "number"
+                },
+                "unit": {
+                    "type": "string"
+                }
+            },
+            "additionalProperties": false
+        },
+        "reference": {
+            "type": "object",
+            "required": [
+                "title"
+            ],
+            "properties": {
+                "title": {
+                    "type": "string"
+                },
+                "publisher": {
+                    "type": "string"
+                },
+                "document_type": {
+                    "type": "string"
+                },
+                "revision": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "year": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "manual_part_number": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "sha256": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "additionalProperties": true
+        }
+    },
+    "additionalProperties": false
+}

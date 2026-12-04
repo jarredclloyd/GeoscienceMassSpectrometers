@@ -1,0 +1,294 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.geochemistrytools.org/MassSpectrometerInstance.schema.json",
+    "title": "Mass Spectrometer Instance",
+    "description": "A specific physical mass spectrometer referenced by a MassSpectrometerDefinition.",
+    "type": "object",
+    "required": [
+        "schema",
+        "schema_version",
+        "id",
+        "definition_id",
+        "manufacturer_serial_number"
+    ],
+    "properties": {
+        "schema": {
+            "const": "MassSpectrometerInstance"
+        },
+        "schema_version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "id": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}-[A-Z0-9]+-[A-Z]+-[0-9]{3}$"
+        },
+        "doi": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "definition_id": {
+            "type": "string"
+        },
+        "manufacturer_serial_number": {
+            "type": "string"
+        },
+        "location": {
+            "$ref": "#/$defs/location"
+        },
+        "lifecycle": {
+            "$ref": "#/$defs/lifecycle"
+        },
+        "identifiers": {
+            "$ref": "#/$defs/identifiers"
+        },
+        "funding": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/funding"
+            }
+        },
+        "hardware": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "modifications": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/modification"
+            }
+        },
+        "relocation_history": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/relocation"
+            }
+        },
+        "references": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/reference"
+            }
+        },
+        "notes": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        }
+    },
+    "$defs": {
+        "location": {
+            "type": "object",
+            "properties": {
+                "country": {
+                    "type": "string"
+                },
+                "institution": {
+                    "type": "object",
+                    "properties": {
+                        "name": {
+                            "type": "string"
+                        },
+                        "ror": {
+                            "type": [
+                                "string",
+                                "null"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "name"
+                    ]
+                },
+                "facility": {
+                    "type": "object",
+                    "properties": {
+                        "name": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "name"
+                    ]
+                },
+                "laboratory": {
+                    "type": [
+                        "object",
+                        "null"
+                    ],
+                    "properties": {
+                        "name": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "additionalProperties": false
+        },
+        "lifecycle": {
+            "type": "object",
+            "properties": {
+                "commission_date": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "format": "date"
+                },
+                "decommission_date": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "format": "date"
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "planned",
+                        "commissioning",
+                        "operational",
+                        "maintenance",
+                        "retired",
+                        "decommissioned"
+                    ]
+                }
+            },
+            "additionalProperties": false
+        },
+        "identifiers": {
+            "type": "object",
+            "properties": {
+                "local_identifier": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "asset_identifier": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "additionalProperties": false
+        },
+        "funding": {
+            "type": "object",
+            "properties": {
+                "funder": {
+                    "type": "string"
+                },
+                "scheme": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "grant_identifier": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "year": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "notes": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "funder"
+            ],
+            "additionalProperties": false
+        },
+        "modification": {
+            "type": "object",
+            "required": [
+                "date",
+                "description"
+            ],
+            "properties": {
+                "date": {
+                    "type": "string",
+                    "format": "date"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "reference": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "additionalProperties": false
+        },
+        "relocation": {
+            "type": "object",
+            "required": [
+                "date",
+                "location"
+            ],
+            "properties": {
+                "date": {
+                    "type": "string",
+                    "format": "date"
+                },
+                "location": {
+                    "$ref": "#/$defs/location"
+                },
+                "reason": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "additionalProperties": false
+        },
+        "reference": {
+            "type": "object",
+            "properties": {
+                "title": {
+                    "type": "string"
+                },
+                "publisher": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "year": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "sha256": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "title"
+            ],
+            "additionalProperties": true
+        }
+    },
+    "additionalProperties": false
+}
