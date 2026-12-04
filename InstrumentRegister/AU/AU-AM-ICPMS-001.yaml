@@ -9,6 +9,7 @@ schema: MassSpectrometerInstance
 schema_version: 1.0.0
 
 id: AU-AM-ICPMS-001
+pid:
 
 definition_id: agilent_8900_g3665a
 
