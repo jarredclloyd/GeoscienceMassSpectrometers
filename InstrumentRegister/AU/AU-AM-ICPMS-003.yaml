@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: Copyright © 2026 Jarred C. Lloyd
+# SPDX-FileContributor: Jarred C. Lloyd <83tqjge4e@mozmail.com>
+#
+# SPDX-License-Identifier: CC-BY-4.0
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jarredclloyd/GeoscienceMassSpectrometers/main/Schemas/MassSpectrometerInstance.schema.json
+
+schema: MassSpectrometerInstance
+schema_version: 1.0.0
+
+id: AU-AM-ICPMS-002
+
+definition_id: agilent_8900_g3665a
+
+manufacturer_serial_number: JP16410150
+
+location:
+  country: AU
+
+  institution:
+    name: Adelaide University
+    ror: https://ror.org/028g18b61
+
+  facility:
+    name: Adelaide Microscopy
+
+lifecycle:
+  commission_date: 2022-09-15
+  decommission_date:
+  status: operational
+
+identifiers:
+  local_identifier: ICPMS03
+  asset_identifier:
+
+hardware:
+  sampler_cone:
+    material:
+    manufacturer:
+    part_number:
+
+  skimmer_cone:
+    material:
+    manufacturer:
+    part_number:
+
+modifications: []
+
+references: []
+
+notes: []

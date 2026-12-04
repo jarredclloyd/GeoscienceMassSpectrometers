@@ -1,0 +1,144 @@
+# SPDX-FileCopyrightText: Copyright © 2026 Jarred C. Lloyd
+# SPDX-FileContributor: Jarred C. Lloyd <83tqjge4e@mozmail.com>
+#
+# SPDX-License-Identifier: CC-BY-4.0
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jarredclloyd/GeoscienceMassSpectrometers/main/Schemas/MassSpectrometerDefinition.schema.json
+
+schema: MassSpectrometerDefinition
+schema_version: 1.0.0
+
+id: agilent_8900_g3665a
+
+identity:
+  manufacturer: Agilent
+  vendor_model_code: G3665A
+  introduced_year: 2016
+  name: Agilent 8900 ICP-QQQ
+  model: "8900"
+  variants:
+    - S-lens
+    - X-lens
+    - M-lens
+
+instrument_class: ICP-MS/MS
+
+ion_source:
+  type: inductively coupled plasma
+
+mass_analysis:
+  configuration: QoQ
+
+  components:
+    - type: quadrupole mass analyser
+      role: precursor filter
+      vendor_name: Q1
+      xml_name: QF
+
+    - type: octopole reaction system
+      role: reaction cell
+      vendor_name: ORS
+      xml_name: Cell
+      gases_supported:
+        - NH3
+        - O2
+        - CH4
+        - C2H6
+        - C3H8
+        - CH3F
+        - CF4
+        - NO
+        - N2O
+        - CO
+        - CO2
+        - C2H2
+        - C3H6
+        - N2
+        - Ar
+        - Ne
+        - Xe
+        - Kr
+        - H2
+        - He
+
+    - type: quadrupole mass analyser
+      role: product filter
+      vendor_name: Q2
+      xml_name: QS
+
+cell_gas_inlets:
+  - name: Helium Cell Gas Inlet
+    gases_supported:
+      - He
+  - name: Hydrogen Cell Gas Inlet
+    gases_supported:
+      - H2
+  - name: 3rd Cell Gas Inlet
+    calibration_gas:
+      composition:
+        - gas: He
+          fraction:
+            value: 90
+            unit: percent
+        - gas: NH3
+          fraction:
+            value: 10
+            unit: percent
+      full_scale:
+        value: 10
+        unit: mL/minute
+    notes:
+      - Additional gases must be diluted with helium. The concentration of the additional gas must not exceed 20 vol%.
+      - called "Opt_Cell_OptionFlow" in XML files.
+    gases_supported:
+      - NH3
+      - CH3F
+      - CF4
+      - CO
+      - CO2
+      - C2H2
+      - C3H6
+      - N2
+      - Ar
+      - Ne
+      - Xe
+      - Kr
+  - name: 4th Cell Gas Inlet
+    calibration_gas:
+      composition:
+        - gas: N2
+          fraction:
+            value: 100
+            unit: percent
+      full_scale:
+          value: 1.5
+          unit: mL/minute
+    gases_supported:
+      - O2
+      - CH4
+      - C2H6
+      - C3H8
+      - CH3F
+      - CF4
+      - NO
+      - N2O
+      - CO
+      - CO2
+      - C2H2
+      - C3H6
+      - N2
+      - Ar
+      - Ne
+      - Xe
+      - Kr
+
+detector:
+  type: electron multiplier
+
+references:
+  - title: Agilent 8900 Triple Quadrupole ICP-MS Hardware Maintenance Manual
+    publisher: Agilent Technologies
+    document_type: Maintenance Manual
+    revision: A
+    year: 2016
+    manual_part_number: G3666-90000
