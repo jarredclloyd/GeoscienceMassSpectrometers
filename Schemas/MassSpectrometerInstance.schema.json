@@ -23,11 +23,10 @@
             "type": "string",
             "pattern": "^[A-Z]{2}-[A-Z0-9]+-[A-Z]+-[0-9]{3}$"
         },
-        "doi": {
-            "type": [
-                "string",
-                "null"
-            ]
+        "pid": {
+            "type": "string",
+            "identifier": "string",
+            "url": "string"
         },
         "definition_id": {
             "type": "string"
