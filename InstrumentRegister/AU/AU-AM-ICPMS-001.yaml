@@ -34,15 +34,32 @@ identifiers:
   asset_identifier:
 
 hardware:
+  omega_lens:
+    configuration: x-lens
+
   sampler_cone:
-    material:
-    manufacturer:
+    material: copper with nickel tip
+    manufacturer: Agilent
     part_number:
+    orifice_diameter:
+      value: 1.0
+      unit: mm
 
   skimmer_cone:
-    material:
-    manufacturer:
+    material: nickel
+    manufacturer: Agilent
     part_number:
+    orifice_diameter:
+      value: 0.5
+      unit: mm
+
+  torch:
+    material: glass
+    diameter:
+      value: 2.5
+      unit: mm
+
+  shield:
 
 modifications: []
 
